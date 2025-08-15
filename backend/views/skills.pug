@@ -1,0 +1,26 @@
+extends layout
+
+block content
+  .container
+    h2 Skills
+    p.subtitle Add and manage your technical skill set.
+
+    .form-card
+      form(action="/admin/skills" method="POST")
+        .form-group
+          label(for="name") Skill Name
+          input(type="text" name="name" id="name" placeholder="e.g. JavaScript" required)
+        .form-group
+          label(for="level") Skill Level
+          select(name="level" id="level")
+            option(value="Beginner") Beginner
+            option(value="Intermediate") Intermediate
+            option(value="Expert") Expert
+        button.btn(type="submit") ➕ Add Skill
+
+    .card-grid
+      each skill in skills
+        .project-card
+          h3 #{skill.name}
+          p Level: #{skill.level}
+          a.btn-danger(href="/admin/skills/delete/" + skill._id) 🗑 Delete

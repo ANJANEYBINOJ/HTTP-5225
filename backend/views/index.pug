@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  .dashboard-container
+    h1 Admin Dashboard
+    p.subtitle Welcome to the Portfolio Admin Panel. Manage your projects and skills with ease.
+    .card-wrapper
+      .card
+        h2 Projects
+        p View, add, and manage your portfolio projects.
+        a.btn(href="/admin/projects") Go to Projects →
+      .card
+        h2 Skills
+        p Add your technical skills and levels.
+        a.btn(href="/admin/skills") Go to Skills →

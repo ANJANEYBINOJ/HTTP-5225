@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  .container
+    h2 Projects
+    p.subtitle Manage your portfolio projects here.
+
+    .form-card
+      form(action="/admin/projects" method="POST")
+        .form-group
+          label(for="title") Title
+          input(type="text" name="title" id="title" placeholder="Enter project title" required)
+        .form-group
+          label(for="description") Description
+          input(type="text" name="description" id="description" placeholder="Short description")
+        .form-group
+          label(for="link") Project Link
+          input(type="url" name="link" id="link" placeholder="https://example.com")
+        button.btn(type="submit") ➕ Add Project
+
+    .card-grid
+      each project in projects
+        .project-card
+          h3 #{project.title}
+          p #{project.description}
+          if project.link
+            a.project-link(href=project.link target="_blank") 🔗 View Project
+          a.btn-danger(href="/admin/projects/delete/" + project._id) 🗑 Delete
